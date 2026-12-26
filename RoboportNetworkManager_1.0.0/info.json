@@ -1,0 +1,11 @@
+{
+  "name": "RoboportNetworkManager",
+  "version": "1.0.0",
+  "title": "Roboport Network Manager",
+  "author": "savva",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0"],
+  "migrates_from": ["RoboportGroups"],
+  "homepage": "https://github.com/savva9/RoboportNetworkManager-FactorioMod",
+  "description": "Assign logistic groups to multiple roboports at once. Drag to extend a line along power poles or fill gaps in orange supply coverage. Adjust build range per map."
+}

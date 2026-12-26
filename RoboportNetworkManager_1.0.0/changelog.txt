@@ -1,0 +1,8 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-26
+  Features:
+    - Assign a logistic group to selected roboports, replacing or keeping their existing requests.
+    - Delete shared groups and their requests with confirmation.
+    - Drag to extend a line of roboports or fill gaps in logistic coverage.
+    - Adjust the coverage mode build range multiplier and limit per map.

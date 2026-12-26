@@ -1,0 +1,46 @@
+local cover=require("coverage")
+script.on_init(function()
+ local f,s=game.forces.player,game.surfaces[1]
+ s.request_to_generate_chunks({0,0},5)
+ s.force_generate_chunk_requests()
+ for _,e in pairs(s.find_entities_filtered{area={{-110,-110},{110,110}},type={"tree","simple-entity","cliff"}}) do e.destroy() end
+ local tiles={}
+ for x=-105,105 do for y=-105,105 do tiles[#tiles+1]={name="grass-1",position={x,y}} end end
+ s.set_tiles(tiles)
+ local function make(x,y)
+   return s.create_entity{name="roboport",position={x,y},force=f}
+ end
+ local function hole(x,y,w,h,offset)
+  make(x-25,y+math.floor(h/2))
+  make(x+25+w,y+math.floor(h/2))
+  make(x,y-25)
+  make(x,y+25+h)
+  local pos={x=x+offset,y=y+math.floor(h/2)}
+  local ok,ratio=cover(s,f,pos,25)
+  assert(ok and ratio*2500==w*h)
+  assert(s.can_place_entity{name="roboport",position=pos,force=f})
+  assert(make(pos.x,pos.y))
+  assert(not cover(s,f,{x=x+5,y=pos.y},25))
+ end
+ hole(-65,0,6,12,1)
+ hole(0,-65,14,2,2)
+ hole(65,0,2,30,-2)
+ hole(0,65,1,1,-2)
+ local port=make(-70,68)
+ local ok,ratio=cover(s,f,{x=-105,y=68},25)
+ assert(ok and ratio==0.7)
+ assert(not cover(s,f,{x=-104,y=68},25))
+ local a,b=make(90,90),make(100,90)
+ assert(assign(a,"Main",false) and assign(b,"Main",false))
+ assert(assign(a,"Extra",true) and assign(a,"Extra",true))
+ local sections=a.get_logistic_sections()
+ assert(sections.sections_count==2)
+ sections.get_section(1).set_slot(1,{value={type="item",name="logistic-robot",quality="normal"},min=50})
+ assert(b.get_logistic_sections().get_section(1).filters_count>0)
+ delete_group(f,"Main")
+ local empty=b.get_logistic_sections().get_section(1)
+ assert(empty.group=="" and next(empty.filters)==nil)
+ assert(sections.get_section(2).group=="Extra")
+ assert(assign(a,"Extra",false) and sections.sections_count==1)
+ log("GROUPS AND COVERAGE PASSED")
+end)
