@@ -4,11 +4,11 @@
 
 Assign shared robot requests to a whole district in one drag. Then place roboports like power poles to extend your network or fill gaps in the orange supply area.
 
-[Download v1.0.0](RoboportNetworkManager_1.0.0.zip) · [Changelog](RoboportNetworkManager_1.0.0/changelog.txt) · [MIT license](LICENSE)
+[Download v1.0.1](RoboportNetworkManager_1.0.1.zip) · [Changelog](RoboportNetworkManager_1.0.1/changelog.txt) · [MIT license](LICENSE)
 
 ## Installation
 
-Place `RoboportNetworkManager_1.0.0.zip` in your Factorio 2.1 mods folder and leave it zipped. On Windows, use `%APPDATA%\Factorio\mods`. Restart Factorio and enable **Roboport Network Manager**. Space Age is optional.
+Place `RoboportNetworkManager_1.0.1.zip` in your Factorio 2.1 mods folder and leave it zipped. On Windows, use `%APPDATA%\Factorio\mods`. Restart Factorio and enable **Roboport Network Manager**. Space Age is optional.
 
 Open **Roboport Network Manager** from the shortcut bar using the roboport icon.
 
@@ -52,7 +52,7 @@ Under **Mod settings → Map**, both values apply to everyone holding a roboport
 
 ## Source and testing
 
-[Group management](RoboportNetworkManager_1.0.0/control.lua) · [Placement](RoboportNetworkManager_1.0.0/placement.lua) · [Coverage calculation](RoboportNetworkManager_1.0.0/coverage.lua) · [Tests](tests/README.md) · [Mod Portal description](Roboport%20Network%20Manager-Description.md)
+[Group management](RoboportNetworkManager_1.0.1/control.lua) · [Placement](RoboportNetworkManager_1.0.1/placement.lua) · [Coverage calculation](RoboportNetworkManager_1.0.1/coverage.lua) · [Tests](tests/README.md) · [Mod Portal description](Roboport%20Network%20Manager-Description.md)
 
 Tested on Factorio 2.1.28 with Space Age. Available in English, Russian, German, Spanish, French, Japanese, Polish, Brazilian Portuguese, Ukrainian and Simplified Chinese.
 

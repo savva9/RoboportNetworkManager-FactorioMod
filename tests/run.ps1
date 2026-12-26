@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $work=Join-Path ([IO.Path]::GetTempPath()) ("rnm-"+[guid]::NewGuid())
 $mods=Join-Path $work 'mods'
-$name='RoboportNetworkManager_1.0.0'
+$name='RoboportNetworkManager_1.0.1'
 Expand-Archive "$root/$name.zip" $mods
 $mod=Join-Path $mods $name
 $keys=@()
